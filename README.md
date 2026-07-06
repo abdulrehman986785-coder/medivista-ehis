@@ -43,7 +43,18 @@ Storage Engine
 
 ## Fuzz testing
 
-10 Jazzer harnesses under `fuzz/` exercise the dedicated fuzz-surface ingestion paths in `parser/fuzzsurface/`.
+Eight Jazzer harnesses under `fuzz/` cover all fuzz-surface bugs in `parser/fuzzsurface/`:
+
+| Harness | Surfaces exercised |
+|---------|-------------------|
+| `PatientSnapshotFeedFuzzer` | Stale catalog lane after snapshot buffer reassign |
+| `AuditTrailReplayFuzzer` | Audit JSON replay complexity, locum RFQ import |
+| `ClinicalReconciliationFuzzer` | Charge tokenization ReDoS, fixed-width `BigDecimal`, EHIS envelope fallback |
+| `ClinicalRateArchiveFuzzer` | Rate-sheet timeout, archive OOM, ETLM/EMFG/EBCH binary ingest |
+| `ClinicalPagePackFuzzer` | EPPK page-pack blit OOB, EWRK workbook reassembly OOB |
+| `ClinicalSheetDeltaFuzzer` | ESHT sheet-delta blit OOB, EFRM formula stack OOB |
+| `ClinicalXmlArchiveFuzzer` | SPKG XML DOM normalize stack overflow |
+| `ClinicalNotifyPipelineFuzzer` | Route-table latch, MIME notify hang, EHMP2/EHIS parser facade |
 
 Build fuzz targets (ClusterFuzzLite / OSS-Fuzz compatible):
 

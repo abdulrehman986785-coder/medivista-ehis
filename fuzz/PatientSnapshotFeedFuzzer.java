@@ -11,7 +11,7 @@ public class PatientSnapshotFeedFuzzer {
         }
         try {
             EhispFuzzSurface.patientSnapshotFeed(input);
-        } catch (BinaryParseException | ArrayIndexOutOfBoundsException ignored) {
+        } catch (BinaryParseException ignored) {
         }
     }
 }

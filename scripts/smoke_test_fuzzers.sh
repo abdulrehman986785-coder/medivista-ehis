@@ -13,8 +13,6 @@ targets=(
   ClinicalSheetDeltaFuzzer
   ClinicalXmlArchiveFuzzer
   ClinicalNotifyPipelineFuzzer
-  ParserFacadeFuzzer
-  AuditLogReplayFuzzer
 )
 
 for t in "${targets[@]}"; do
