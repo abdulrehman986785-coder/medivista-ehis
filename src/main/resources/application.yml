@@ -1,0 +1,71 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: medivista-ehis
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+  datasource:
+    url: jdbc:h2:file:./data/ehis;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${EHIS_OAUTH_GOOGLE_CLIENT_ID:}
+            client-secret: ${EHIS_OAUTH_GOOGLE_CLIENT_SECRET:}
+            scope: openid,profile,email
+          linkedin:
+            client-id: ${EHIS_OAUTH_LINKEDIN_CLIENT_ID:}
+            client-secret: ${EHIS_OAUTH_LINKEDIN_CLIENT_SECRET:}
+            scope: openid,profile,email
+          twitter:
+            client-id: ${EHIS_OAUTH_TWITTER_CLIENT_ID:}
+            client-secret: ${EHIS_OAUTH_TWITTER_CLIENT_SECRET:}
+            scope: tweet.read,users.read
+          instagram:
+            client-id: ${EHIS_OAUTH_INSTAGRAM_CLIENT_ID:}
+            client-secret: ${EHIS_OAUTH_INSTAGRAM_CLIENT_SECRET:}
+            scope: user_profile
+
+ehis:
+  thread-pool:
+    core-size: 8
+    max-size: 32
+    queue-capacity: 500
+  oauth:
+    google-enabled: ${EHIS_OAUTH_GOOGLE_ENABLED:false}
+    linkedin-enabled: ${EHIS_OAUTH_LINKEDIN_ENABLED:false}
+    twitter-enabled: ${EHIS_OAUTH_TWITTER_ENABLED:false}
+    instagram-enabled: ${EHIS_OAUTH_INSTAGRAM_ENABLED:false}
+  storage:
+    root: ./data/clinical-packages
+  plugins:
+    directory: ./plugins
+
+logging:
+  level:
+    root: INFO
+    com.medivista.ehis: DEBUG
+  file:
+    name: ./logs/ehis.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

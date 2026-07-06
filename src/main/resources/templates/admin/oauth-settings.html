@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>OAuth Integrations — Admin</title>
+    <link rel="stylesheet" th:href="@{/css/ehis.css}"/>
+</head>
+<body>
+<header class="top-bar">
+    <a th:href="@{/dashboard}">&larr; Dashboard</a>
+    <h1>Third-Party OAuth &amp; API Tokens</h1>
+</header>
+<main class="container admin">
+    <p>Configure client credentials and API tokens for federated staff login. Values are stored in the application keystore at runtime.</p>
+    <div th:if="${param.saved}" class="alert success">Saved provider: <span th:text="${param.saved}"></span></div>
+    <div th:if="${param.error}" class="alert error">Unable to save — insufficient privileges.</div>
+    <section th:each="p : ${providers}" class="provider-card">
+        <h2 th:text="${p}">Provider</h2>
+        <form th:action="@{/admin/oauth/save}" method="post">
+            <input type="hidden" name="provider" th:value="${p}"/>
+            <label>Client ID<input type="text" name="clientId" required th:disabled="${!canEdit}"/></label>
+            <label>Client Secret<input type="password" name="clientSecret" required th:disabled="${!canEdit}"/></label>
+            <label>API Token (optional)<input type="password" name="apiToken" th:disabled="${!canEdit}"/></label>
+            <label class="checkbox"><input type="checkbox" name="active" value="true" checked th:disabled="${!canEdit}"/> Active</label>
+            <button type="submit" th:disabled="${!canEdit}">Save</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

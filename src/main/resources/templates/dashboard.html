@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${productName} + ' — Dashboard'">Medivista EHIS</title>
+    <link rel="stylesheet" th:href="@{/css/ehis.css}"/>
+</head>
+<body>
+<header class="top-bar">
+    <div class="brand">
+        <span class="logo">+</span>
+        <span th:text="${productName}">Medivista EHIS</span>
+        <small th:text="'v' + ${version}">v4.2.1</small>
+    </div>
+    <nav>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/clinical/import}">Clinical Import</a>
+        <a th:href="@{/admin/oauth}">Integrations</a>
+    </nav>
+</header>
+<main class="container">
+    <section class="hero">
+        <h1>Enterprise Hospital Information System</h1>
+        <p>Unified platform for acute care, ambulatory services, and revenue cycle operations.</p>
+    </section>
+    <section class="module-grid" th:if="${modules != null}">
+        <article class="module-card" th:each="mod : ${modules}">
+            <h3 th:text="${mod}">Module</h3>
+            <p>Operational workspace for clinical and administrative staff.</p>
+        </article>
+    </section>
+</main>
+<footer>
+    <p>&copy; Medivista Health Systems. Internal use only.</p>
+</footer>
+</body>
+</html>

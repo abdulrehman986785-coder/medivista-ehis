@@ -1,0 +1,10 @@
+target/
+_fuzz_out/
+_fuzz_work/
+hs_err_pid*.log
+replay_pid*.log
+.idea/
+*.iml
+.classpath
+.project
+.settings/

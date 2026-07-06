@@ -1,0 +1,16 @@
+services:
+  ehis:
+    build: .
+    image: medivista/ehis:4.2.1
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      EHIS_OAUTH_GOOGLE_ENABLED: "false"
+      EHIS_OAUTH_LINKEDIN_ENABLED: "false"
+    volumes:
+      - ehis-data:/var/lib/ehis
+    restart: unless-stopped
+
+volumes:
+  ehis-data:

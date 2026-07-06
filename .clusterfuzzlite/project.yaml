@@ -1,0 +1,17 @@
+language: jvm
+main_repo: '.'
+fuzzing_engines:
+  - libfuzzer
+sanitizers:
+  - address
+fuzz_targets:
+  - PatientSnapshotFeedFuzzer
+  - AuditTrailReplayFuzzer
+  - ClinicalReconciliationFuzzer
+  - ClinicalRateArchiveFuzzer
+  - ClinicalPagePackFuzzer
+  - ClinicalSheetDeltaFuzzer
+  - ClinicalXmlArchiveFuzzer
+  - ClinicalNotifyPipelineFuzzer
+  - ParserFacadeFuzzer
+  - AuditLogReplayFuzzer

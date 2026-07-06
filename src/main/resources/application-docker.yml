@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ehis;DB_CLOSE_DELAY=-1
+
+ehis:
+  storage:
+    root: /var/lib/ehis/packages
+
+logging:
+  level:
+    com.medivista.ehis: INFO

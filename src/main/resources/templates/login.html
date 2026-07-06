@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Sign In — Medivista EHIS</title>
+    <link rel="stylesheet" th:href="@{/css/ehis.css}"/>
+</head>
+<body class="login-page">
+<div class="login-panel">
+    <h1>Medivista EHIS</h1>
+    <p class="subtitle">Secure access for authorized clinical personnel</p>
+    <form th:action="@{/login}" method="post" class="login-form">
+        <label>Username<input type="text" name="username" autocomplete="username" required/></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required/></label>
+        <button type="submit">Sign In</button>
+    </form>
+    <div class="oauth-divider">or continue with</div>
+    <div class="oauth-buttons">
+        <a class="oauth google" href="/oauth2/authorization/google">Google</a>
+        <a class="oauth linkedin" href="/oauth2/authorization/linkedin">LinkedIn</a>
+        <a class="oauth twitter" href="/oauth2/authorization/twitter">X (Twitter)</a>
+        <a class="oauth instagram" href="/oauth2/authorization/instagram">Instagram</a>
+    </div>
+    <p class="hint">Social login requires administrator configuration under Integrations.</p>
+</div>
+</body>
+</html>

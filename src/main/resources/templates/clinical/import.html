@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Clinical Package Import</title>
+    <link rel="stylesheet" th:href="@{/css/ehis.css}"/>
+</head>
+<body>
+<header class="top-bar"><a th:href="@{/dashboard}">&larr; Dashboard</a><h1>Clinical Package Import</h1></header>
+<main class="container">
+    <p>Import Medivista binary clinical packages. Each format is validated by its dedicated parser before archival.</p>
+    <ul class="format-list">
+        <li th:each="f : ${formats}" th:text="${f}">Format</li>
+    </ul>
+    <form class="import-form" action="/api/v1/clinical/import" method="post" enctype="multipart/form-data">
+        <label>Format<select name="format">
+            <option value="map">Medical Archive Package</option>
+            <option value="imaging">Imaging Metadata</option>
+            <option value="lisresult">Laboratory Result</option>
+            <option value="telemetry">Device Telemetry</option>
+            <option value="timeline">Patient Timeline</option>
+            <option value="notes">Clinical Notes</option>
+            <option value="prescription">Prescription</option>
+            <option value="claim">Insurance Claim</option>
+            <option value="manifest">Resource Manifest</option>
+            <option value="snapshot">Database Snapshot</option>
+        </select></label>
+        <label>Package file<input type="file" name="file" accept=".map,.bin,.ehmp" required/></label>
+        <button type="submit">Validate &amp; Import</button>
+    </form>
+</main>
+</body>
+</html>
